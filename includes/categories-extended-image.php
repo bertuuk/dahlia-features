@@ -13,6 +13,23 @@ function dahlia_features_add_category_image_field($tag) {
     // Retrieve the saved image ID, if available.
     $image = get_term_meta($tag->term_id, 'dahlia_category_image', true);
     $image_url = $image ? wp_get_attachment_url($image) : '';
+    // Si no té valor, intentem recuperar la imatge antiga del tema anterior
+    if (!$image) {
+        $old_image_url = get_option('ldf_taxonomy_image' . $tag->term_id);
+
+        if ($old_image_url) {
+            // Convertim la URL antiga a ID si és possible
+            $attachment_id = attachment_url_to_postid($old_image_url);
+
+            if ($attachment_id) {
+                $image = $attachment_id;
+                // Guardem automàticament el valor al nou meta
+                update_term_meta($tag->term_id, 'dahlia_category_image', $attachment_id);
+            }
+        }
+    }
+
+    $image_url = $image ? wp_get_attachment_url($image) : '';
     ?>
     <tr class="form-field">
         <th scope="row" valign="top">
