@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Dahlia Features
  * Description: A plugin for custom features in the Dahlia theme.
- * Version: 1.0.1
+ * Version: 1.1.0
  * Author: Bertuuk
  */
 
