@@ -40,7 +40,10 @@ function dahlia_features_show_icon_column($content, $column_name, $term_id) {
     if ('category_icon' === $column_name) {
         $icon = get_term_meta($term_id, 'dahlia_category_icon', true);
         if ($icon) {
-            $content = "<i class='dahlia-icon dahlia-{$icon}'></i>";
+            $content = sprintf(
+                '<i class="dahlia-icon dahlia-%s"></i>',
+                esc_attr($icon)
+            );
         }
     }
     return $content;
